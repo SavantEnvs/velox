@@ -1,0 +1,10 @@
+project: savantenvs/velox
+target: subfield_path
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/subfield_path/testsuite
+cmds:
+  - cmd: /mayhem/_build/bin/subfield_path
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/subfield_path/subfield_path.dict

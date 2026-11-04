@@ -1,0 +1,10 @@
+project: savantenvs/velox
+target: presto_page
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/presto_page/testsuite
+cmds:
+  - cmd: /mayhem/_build/bin/presto_page
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/presto_page/presto_page.dict
